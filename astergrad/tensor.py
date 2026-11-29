@@ -83,7 +83,8 @@ class Tensor:
             self.grad += np.broadcast_to(grad, self.shape)
         out.grad_fn = grad_fn
         return out
-            
+     
+     
     def mean(self, dim = None, keepdim = False):
         if dim is None:
             self.data.size
@@ -119,7 +120,7 @@ class Tensor:
         return out
     
     def relu(self):
-        out = Tensor(np.maximum(0, self.data), parents = (self,)) 
+        out = Tensor(np.maximum(0, self.data), parents = (self,)) #np.maximum for arrays
         
         def grad_fn():
             self.grad += (out.data > 0) * out.grad
@@ -168,12 +169,12 @@ class Tensor:
         out = Tensor(self.data.max(axis=dim, keepdims=keepdim), parents=(self,))
 
         def grad_fn():
-            # mask: 1 where the element is the max, 0 elsewhere
+            # 1. mask: 1 where the element is the max, 0 elsewhere
             max_vals = self.data.max(axis=dim, keepdims=True)    # keepdims so it lines up with self.data
             mask = (self.data == max_vals).astype(float)
             mask /= mask.sum(axis=dim, keepdims=True)            # if there's a tie, split the gradient equally
 
-            # put the squashed axis back
+            # 2. put the squashed axis back (same as in sum)
             grad = out.grad
             if dim is not None and not keepdim:
                 if isinstance(dim, int):
@@ -182,10 +183,17 @@ class Tensor:
                     for ax in sorted(dim):
                         grad = np.expand_dims(grad, ax)
 
+            # 3. only the winners get the gradient
             self.grad += mask * grad
         out.grad_fn = grad_fn
         return out
 
+    
+    def log_softmax(self, dim = -1):
+        m = self.max(dim = dim, keepdim = True).detach()
+        z = self - m
+        return z - z.exp().sum(dim, keepdim = True).log()
+    
     
     def backward(self):
         topo = []

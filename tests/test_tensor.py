@@ -1,6 +1,7 @@
 import numpy as np
 import torch
 from astergrad.tensor import Tensor
+import torch.nn.functional as F
 
 
 def test_linear_layer_matches_pytorch():
@@ -107,3 +108,18 @@ def test_mean_matches_pytorch():
     (xt.mean(dim=1) ** 2).sum().backward()
 
     assert np.allclose(x.grad, xt.grad.numpy())
+    
+
+def test_log_softmax_matches_pytorch():
+    for scale in [1, 1000]:          # normal scores, then huge ones
+        z_np = np.random.randn(4, 10) * scale
+        w_np = np.random.randn(4, 10)
+
+        a = Tensor(z_np)
+        (a.log_softmax(dim=1) * Tensor(w_np)).sum().backward()
+
+        zt = torch.tensor(z_np, requires_grad=True)
+        (F.log_softmax(zt, dim=1) * torch.tensor(w_np)).sum().backward()
+
+        assert np.allclose(a.log_softmax(dim=1).data, F.log_softmax(zt, dim=1).detach().numpy())
+        assert np.allclose(a.grad, zt.grad.numpy())
