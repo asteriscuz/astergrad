@@ -87,7 +87,7 @@ class Tensor:
      
     def mean(self, dim = None, keepdim = False):
         if dim is None:
-            self.data.size
+            n = self.data.size
         elif isinstance(dim, int):
             n = self.shape[dim]
         else:

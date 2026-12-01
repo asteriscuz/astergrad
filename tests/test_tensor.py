@@ -123,3 +123,15 @@ def test_log_softmax_matches_pytorch():
 
         assert np.allclose(a.log_softmax(dim=1).data, F.log_softmax(zt, dim=1).detach().numpy())
         assert np.allclose(a.grad, zt.grad.numpy())
+
+def test_mean_all_matches_pytorch():
+    x_np = np.random.randn(3, 4)
+
+    x = Tensor(x_np)
+    (x.mean() * 2).backward()
+
+    xt = torch.tensor(x_np, requires_grad=True)
+    (xt.mean() * 2).backward()
+
+    assert np.allclose(x.mean().data, xt.mean().item())
+    assert np.allclose(x.grad, xt.grad.numpy())
