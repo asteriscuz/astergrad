@@ -2,7 +2,7 @@ import numpy as np
 
 
 class SGD:
-    def __init__(self, params, lr = 0.001):
+    def __init__(self, params, lr = 0.1):
         self.params = list(params)
         self.lr = lr
 
