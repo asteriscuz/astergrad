@@ -2,6 +2,12 @@ import numpy as np
 import gradio as gr
 from PIL import Image
 
+try:
+    import spaces
+    gpu = spaces.GPU
+except ImportError:
+    gpu = lambda fn: fn
+
 from astergrad.tensor import Tensor
 from astergrad.nn import Linear, ReLU, Sequential
 
@@ -10,7 +16,7 @@ saved = np.load("weights/mnist_mlp.npz")
 for i, p in enumerate(model.parameters()):
     p.data = saved[f"param_{i}"]
 
-
+@gpu
 def predict(drawing):
     if drawing is None:
         return None
