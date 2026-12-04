@@ -101,5 +101,3 @@ other things that helped along the way:
 - [deeplygrad, part 2: teaching our autograd to classify MNIST digits](https://mandliya.github.io/blog/2026/deeplygrad-part-2-teaching-our-autograd-to-classify-mnist-digits/) by mandliya
 - [a deep network like in PyTorch](https://breno.bearblog.dev/a-deep-network-like-in-pytorch/) by breno
 - [joelnet](https://github.com/joelgrus/joelnet) by Joel Grus, for how to structure layers and the training loop
-
-go read all of them.
