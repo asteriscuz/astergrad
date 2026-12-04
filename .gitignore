@@ -227,3 +227,4 @@ __marimo__/
 .pytest_cache/
 .ipynb_checkpoints/
 data/
+.gradio/
