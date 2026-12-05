@@ -4,7 +4,7 @@ autograd + a tiny neural net library, from scratch, in numpy.
 
 it trains an MLP on MNIST to **96.04%**, and when you give it the same starting weights as PyTorch, it matches PyTorch's loss and accuracy exactly. not "close". the same.
 
-**[try the demo →](https://huggingface.co/spaces/asteriscuz/astergrad-digits)** draw a digit, the model guessing it was trained entirely with astergrad.
+**[try the demo →](https://huggingface.co/spaces/asteriscuz/astergrad-digits)** draw a digit and see what it guesses. the model was trained entirely with astergrad.
 
 ## why
 
@@ -70,6 +70,7 @@ pytest   # every gradient is checked against PyTorch and against finite differen
 ```
 
 ```bash
+pip install -r requirements-dev.txt   # torch, sklearn, matplotlib, pytest
 python examples/train_mnist.py      # train
 python examples/compare_pytorch.py  # the table above (needs torch, sklearn, matplotlib)
 python app.py                       # the demo (needs gradio, pillow)

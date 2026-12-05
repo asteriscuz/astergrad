@@ -2,6 +2,9 @@ import numpy as np
 import gradio as gr
 from PIL import Image
 
+# Hugging Face only gave this Space ZeroGPU hardware, which requires one
+# function marked with @spaces.GPU. The model itself runs in NumPy on the CPU.
+
 try:
     import spaces
     gpu = spaces.GPU
